@@ -1,35 +1,35 @@
 from models.car import Car
 from models.truck import Truck
 from models.motorcycle import Motorcycle
+from models.electric_car import ElectricCar
 from garage import Garage
 
-def main():
-    garage = Garage()
 
-    car1 = Car("Toyota", "Camry", 2020, 4)
-    car2 = Car("Toyota", "RAV4", 2022, 5)
+def main():
+    car = Car("Toyota", "Camry", 2020, 4)
     truck = Truck("Volvo", "FH16", 2019, 20)
     moto = Motorcycle("Yamaha", "MT-07", 2021, False)
+    ev = ElectricCar("Tesla", "Model 3", 2023, 75, 88)
 
-    car1.accelerate(60)
+    car.accelerate(60)
     truck.accelerate(50)
+    moto.accelerate(90)
+    ev.accelerate(80)
 
-    garage.add_vehicle(car1)
-    garage.add_vehicle(car2)
-    garage.add_vehicle(truck)
-    garage.add_vehicle(moto)
+    # 1. Проверка в общем списке vehicles без проверок типа
+    vehicles = [car, truck, moto, ev]
+    print("--- Движение всех транспортных средств ---")
+    for vehicle in vehicles:
+        print(vehicle.move())
 
-    print("Все транспортные средства в гараже:")
+    # 2. Проверка в Garage без изменения кода самого класса Garage
+    garage = Garage()
+    for vehicle in vehicles:
+        garage.add_vehicle(vehicle)
+
+    print("\n--- Содержимое гаража ---")
     garage.show_all()
 
-    print("\nПоиск по марке 'Toyota':")
-    found = garage.find_by_brand("Toyota")
-    for item in found:
-        print(item.get_info())
-
-    garage.remove_vehicle(truck)
-    print("\nПосле удаления грузовика:")
-    garage.show_all()
 
 if __name__ == "__main__":
     main()
