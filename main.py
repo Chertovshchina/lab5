@@ -1,22 +1,18 @@
 from models.vehicle import Vehicle
 
 def main():
-    car1 = Vehicle("Toyota", "Camry", 2020)
-    car2 = Vehicle("BMW", "X5", 2022)
+    car = Vehicle("Toyota", "Camry", 2020)
 
-    car1.accelerate(50)
-    print(car1.get_info())
+    car.speed = 60
+    print("Текущая скорость через property:", car.speed)
 
-    car1.brake(20)
-    print(car1.get_info())
+    car.accelerate(25)
+    print(car.get_info())
 
-    car1.brake(100)
-    print("После сильного торможения:", car1.get_info())
-
-    car2.accelerate(80)
-    print(car2.get_info())
-    car2.stop()
-    print("После остановки:", car2.get_info())
+    try:
+        car.speed = -15
+    except ValueError as error:
+        print("Ошибка при установке скорости:", error)
 
 if __name__ == "__main__":
     main()
