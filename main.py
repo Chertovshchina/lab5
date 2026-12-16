@@ -1,11 +1,19 @@
 from models.car import Car
+from models.truck import Truck
+from models.motorcycle import Motorcycle
 
 def main():
     car = Car("Toyota", "Camry", 2020, 4)
-    car.accelerate(70)
+    truck = Truck("Volvo", "FH16", 2019, 20)
+    moto = Motorcycle("Yamaha", "MT-07", 2021, False)
+
+    car.accelerate(60)
+    truck.accelerate(50)
+    moto.accelerate(90)
+
     print(car.get_info())
-    car.brake(20)
-    print("После торможения:", car.get_info())
+    print(truck.get_info())
+    print(moto.get_info())
 
 if __name__ == "__main__":
     main()
