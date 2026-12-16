@@ -8,3 +8,6 @@ class Motorcycle(Vehicle):
     def get_info(self):
         sidecar_text = "есть" if self.has_sidecar else "нет"
         return f"{super().get_info()}, коляска: {sidecar_text}"
+
+    def move(self):
+        return f"Мотоцикл {self.brand} {self.model} мчится по трассе со скоростью {self.speed} км/ч"

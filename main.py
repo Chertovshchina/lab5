@@ -1,3 +1,4 @@
+from models.vehicle import Vehicle
 from models.car import Car
 from models.truck import Truck
 from models.motorcycle import Motorcycle
@@ -11,9 +12,14 @@ def main():
     truck.accelerate(50)
     moto.accelerate(90)
 
-    print(car.get_info())
-    print(truck.get_info())
-    print(moto.get_info())
+    print(car.move())
+    print(truck.move())
+    print(moto.move())
+
+    try:
+        v = Vehicle("Test", "Model", 2023)
+    except TypeError as error:
+        print("Ошибка создания абстрактного класса:", error)
 
 if __name__ == "__main__":
     main()
