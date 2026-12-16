@@ -4,13 +4,19 @@ def main():
     car1 = Vehicle("Toyota", "Camry", 2020)
     car2 = Vehicle("BMW", "X5", 2022)
 
-    print("Авто 1:", car1.brand, car1.model, car1.year, "скорость:", car1._speed)
-    print("Авто 2:", car2.brand, car2.model, car2.year, "скорость:", car2._speed)
+    car1.accelerate(50)
+    print(car1.get_info())
 
-    car1._speed = 60
-    print("После изменения скорости car1:")
-    print("Авто 1 скорость:", car1._speed)
-    print("Авто 2 скорость:", car2._speed)
+    car1.brake(20)
+    print(car1.get_info())
+
+    car1.brake(100)
+    print("После сильного торможения:", car1.get_info())
+
+    car2.accelerate(80)
+    print(car2.get_info())
+    car2.stop()
+    print("После остановки:", car2.get_info())
 
 if __name__ == "__main__":
     main()
